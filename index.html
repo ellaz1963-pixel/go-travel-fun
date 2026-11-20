@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-id="th-modified">Go Travel Fun — Элла</title>
+<meta name="description" content="Туры из Израиля для русскоязычных: индивидуальные туры, организованные экскурсии и малые группы с Эллой. טיולים מאורגנים ואישיים מישראל." data-id="th-modified">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;500;600&family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #f7f2eb; --deep: #1c1a16; --terracotta: #c85a2a;
+    --gold: #d4a853; --sage: #6b8f71; --cream: #fdf8f2;
+    --warm-gray: #8c7b6b; --border: #e8ddd0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Montserrat', sans-serif; background: var(--cream); color: var(--deep); overflow-x: hidden; }
+  .heb { font-family: 'Frank Ruhl Libre', serif; direction: rtl; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; transition: background 0.3s; }
+  nav.scrolled { background: rgba(28,26,22,0.95); backdrop-filter: blur(10px); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 900; color: var(--sand); text-decoration: none; }
+  .nav-logo span { color: var(--terracotta); }
+  .nav-cta { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); text-decoration: none; border: 1px solid rgba(212,168,83,0.4); padding: 7px 13px; border-radius: 2px; transition: all 0.2s; }
+  .nav-cta:hover { background: rgba(212,168,83,0.1); }
+
+  /* HERO */
+  .hero { min-height: 100vh; background: var(--deep); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 80px 24px 60px; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background-image: url('https://i.ibb.co/MxTjpN8s/Gemini-Generated-Image-2zzsv82zzsv82zzs.png'); background-size: cover; background-position: center top; z-index: 0; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(28,26,22,0.55) 0%, rgba(28,26,22,0.4) 40%, rgba(28,26,22,0.85) 100%); z-index: 1; }
+  .hero > * { position: relative; z-index: 2; }
+  .hero-tag { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; font-weight: 500; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(44px, 13vw, 90px); font-weight: 900; color: var(--sand); line-height: 0.95; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .hero h1 span { color: var(--terracotta); display: block; }
+  .hero-sub { font-size: clamp(13px, 3.5vw, 16px); color: rgba(247,242,235,0.65); margin-top: 20px; line-height: 1.7; max-width: 340px; }
+  .hero-hebrew { font-family: 'Frank Ruhl Libre', serif; font-size: clamp(12px, 3vw, 15px); color: rgba(247,242,235,0.4); margin-top: 8px; direction: rtl; }
+  .hero-divider { width: 40px; height: 2px; background: var(--terracotta); margin: 28px auto; }
+  .cta-group { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 300px; }
+  .btn-primary { display: block; padding: 14px 24px; background: var(--terracotta); color: white; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 3px; transition: all 0.2s; text-align: center; }
+  .btn-primary:hover { background: #b04d22; transform: translateY(-1px); }
+  .btn-primary small { display: block; font-family: 'Frank Ruhl Libre', serif; font-size: 12px; text-transform: none; letter-spacing: 0; opacity: 0.9; margin-top: 2px; direction: rtl; }
+  .btn-secondary { display: block; padding: 13px 24px; border: 1px solid rgba(247,242,235,0.22); color: var(--sand); text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 3px; transition: all 0.2s; text-align: center; }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-phone { margin-top: 20px; }
+  .hero-phone a { color: rgba(247,242,235,0.45); font-size: 13px; text-decoration: none; letter-spacing: 0.05em; }
+  .hero-phone a:hover { color: var(--gold); }
+
+  .section-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 16px; font-weight: 600; }
+  .sub-heb { font-family: 'Frank Ruhl Libre', serif; font-size: 14px; color: var(--warm-gray); direction: rtl; margin-top: 4px; }
+
+  /* ABOUT */
+  .about { background: var(--sand); padding: 72px 24px; text-align: center; }
+  .about h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 8vw, 44px); font-weight: 700; line-height: 1.15; margin-bottom: 20px; }
+  .about-text { font-size: 15px; line-height: 1.8; color: var(--warm-gray); max-width: 400px; margin: 0 auto 16px; }
+  .about-text-heb { font-family: 'Frank Ruhl Libre', serif; font-size: 15px; line-height: 1.8; color: var(--warm-gray); max-width: 400px; margin: 0 auto; direction: rtl; border-top: 1px solid var(--border); padding-top: 16px; }
+
+  /* TOURS */
+  .tours { padding: 72px 24px; background: var(--cream); }
+  .tours-header { text-align: center; margin-bottom: 36px; }
+  .tours-header h2 { font-family: 'Playfair Display', serif; font-size: clamp(26px, 7vw, 40px); font-weight: 700; margin-bottom: 6px; }
+  .tours-header p { font-size: 13px; color: var(--warm-gray); }
+  .tour-section { display: flex; flex-direction: column; gap: 12px; }
+  .tour-card { background: white; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; display: flex; align-items: stretch; transition: box-shadow 0.2s; }
+  .tour-card:hover { box-shadow: 0 4px 20px rgba(28,26,22,0.08); }
+  .tour-img { width: 70px; min-width: 70px; background: var(--sand); background-size: cover; background-position: center; }
+  .tour-body { flex: 1; padding: 13px 14px; min-width: 0; }
+  .tour-dest { font-size: 14px; font-weight: 600; color: var(--deep); margin-bottom: 2px; }
+  .tour-dest-heb { font-family: 'Frank Ruhl Libre', serif; font-size: 12px; color: var(--warm-gray); direction: rtl; margin-bottom: 6px; }
+  .tour-tags { display: flex; flex-wrap: wrap; gap: 3px; }
+  .tour-tag { font-size: 9px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 6px; border-radius: 2px; background: var(--sand); color: var(--warm-gray); }
+  .tour-tag.group { background: #e8f0e9; color: var(--sage); }
+  .tour-price { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; padding: 13px 14px; min-width: 76px; }
+  .tour-from { font-size: 9px; color: var(--warm-gray); text-transform: uppercase; letter-spacing: 0.05em; }
+  .tour-from-heb { font-family: 'Frank Ruhl Libre', serif; font-size: 10px; color: var(--warm-gray); direction: rtl; }
+  .tour-amount { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--terracotta); white-space: nowrap; }
+  .tour-note { font-size: 12px; color: var(--warm-gray); text-align: center; }
+  .tour-note-heb { font-family: 'Frank Ruhl Libre', serif; font-size: 12px; color: var(--warm-gray); direction: rtl; text-align: center; }
+
+
+  /* PESACH 2027 */
+  .pesach-inner { max-width: 1140px; margin: 0 auto; }
+  .pesach .tours-header p { max-width: 720px; margin: 8px auto 0; font-size: 14px; line-height: 1.7; }
+  .pesach-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
+  .pesach-filters button { font-family: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; padding: 10px 18px; border-radius: 3px; border: 1px solid var(--border); background: white; color: var(--deep); cursor: pointer; transition: all 0.2s; }
+  .pesach-filters button:hover { border-color: var(--terracotta); }
+  .pesach-filters button[aria-pressed="true"] { background: var(--deep); border-color: var(--deep); color: var(--sand); }
+  .pesach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .pesach-card { background: white; border: 1px solid var(--border); border-radius: 4px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; transition: box-shadow 0.2s; }
+  .pesach-card:hover { box-shadow: 0 4px 20px rgba(28,26,22,0.08); }
+  .pesach-card[hidden] { display: none; }
+  .pesach-name { font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--deep); margin-top: 10px; }
+  .pesach-name.heb { font-size: 19px; font-weight: 700; }
+  .pesach-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--border); padding-top: 14px; }
+  .pesach-price { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--terracotta); white-space: nowrap; }
+  .pesach-wa { background: var(--terracotta); color: white; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 16px; border-radius: 3px; transition: all 0.2s; }
+  .pesach-wa:hover { background: #b04d22; }
+  .pesach-note { margin-top: 28px; background: var(--sand); border: 1px solid var(--border); border-radius: 4px; padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 1.6; color: var(--warm-gray); }
+  .pesach-note a { color: var(--terracotta); font-weight: 600; text-decoration: none; }
+
+  /* INDIVIDUAL */
+  .ind-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ind-item { background: white; border: 1px solid var(--border); border-radius: 4px; padding: 13px 12px; font-size: 13px; font-weight: 600; text-align: center; color: var(--deep); }
+  .ind-item .heb-line { display: block; font-family: 'Frank Ruhl Libre', serif; font-size: 12px; font-weight: 400; color: var(--warm-gray); direction: rtl; margin-top: 2px; }
+  .ind-item.wide { grid-column: 1 / -1; font-weight: 500; color: var(--warm-gray); }
+
+  /* FOR ALL */
+  .forall { background: var(--sand); border: 1px solid var(--border); border-radius: 4px; padding: 24px 20px; text-align: center; }
+  .forall h3 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .forall .forall-heb { font-family: 'Frank Ruhl Libre', serif; font-size: 15px; color: var(--warm-gray); direction: rtl; margin-bottom: 12px; }
+  .forall p { font-size: 14px; color: var(--warm-gray); line-height: 1.7; }
+  .forall p.heb { font-size: 14px; margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px; }
+
+  /* FAQ */
+  .faq { background: var(--cream); padding: 72px 24px; }
+  .faq-inner { max-width: 560px; margin: 0 auto; }
+  .faq h2 { font-family: 'Playfair Display', serif; font-size: clamp(26px, 7vw, 40px); font-weight: 700; margin-bottom: 4px; text-align: center; }
+  .faq h2 + .sub-heb { text-align: center; margin-bottom: 24px; }
+  .faq-item { border-bottom: 1px solid var(--border); padding: 16px 0; }
+  .faq-q { font-size: 14px; font-weight: 600; color: var(--deep); margin-bottom: 2px; }
+  .faq-q-heb { font-family: 'Frank Ruhl Libre', serif; font-size: 14px; color: var(--deep); direction: rtl; margin-bottom: 8px; }
+  .faq-a { font-size: 13px; color: var(--warm-gray); line-height: 1.7; }
+  .faq-a-heb { font-family: 'Frank Ruhl Libre', serif; font-size: 13px; color: var(--warm-gray); direction: rtl; line-height: 1.7; margin-top: 4px; }
+  .response-time { text-align: center; font-size: 13px; color: var(--warm-gray); margin-top: 20px; }
+  .response-time-heb { font-family: 'Frank Ruhl Libre', serif; font-size: 13px; color: var(--warm-gray); direction: rtl; text-align: center; margin-top: 4px; }
+
+  /* SOLO */
+  .solo { background: var(--sand); padding: 56px 24px; text-align: center; }
+  .solo h2 { font-family: 'Playfair Display', serif; font-size: clamp(24px, 6vw, 34px); font-weight: 700; margin-bottom: 4px; }
+  .solo .solo-heb-title { font-family: 'Frank Ruhl Libre', serif; font-size: 15px; color: var(--warm-gray); direction: rtl; margin-bottom: 12px; }
+  .solo p { font-size: 13px; color: var(--warm-gray); line-height: 1.7; max-width: 340px; margin: 0 auto 6px; }
+  .solo p.heb { font-family: 'Frank Ruhl Libre', serif; direction: rtl; margin-bottom: 20px; }
+
+  /* TEAM */
+  .team { background: var(--deep); padding: 72px 24px; text-align: center; }
+  .team .section-label { color: var(--gold); }
+  .team h2 { font-family: 'Playfair Display', serif; font-size: clamp(26px, 7vw, 40px); font-weight: 700; color: var(--sand); margin-bottom: 8px; }
+  .team-heb { font-family: 'Frank Ruhl Libre', serif; font-size: clamp(18px, 5vw, 26px); color: rgba(247,242,235,0.4); direction: rtl; margin-bottom: 20px; }
+  .team-desc { font-size: 14px; color: rgba(247,242,235,0.6); line-height: 1.7; max-width: 340px; margin: 0 auto 8px; }
+  .team-desc-heb { font-family: 'Frank Ruhl Libre', serif; font-size: 14px; color: rgba(247,242,235,0.35); direction: rtl; max-width: 340px; margin: 0 auto 32px; line-height: 1.7; }
+  .team-cards { display: flex; flex-direction: column; gap: 10px; max-width: 360px; margin: 0 auto; }
+  .team-card { display: flex; align-items: center; gap: 14px; background: rgba(247,242,235,0.06); border: 1px solid rgba(247,242,235,0.1); border-radius: 4px; padding: 16px 18px; text-decoration: none; color: var(--sand); transition: all 0.2s; text-align: left; }
+  .team-card:hover { background: rgba(200,90,42,0.15); border-color: rgba(200,90,42,0.4); }
+  .team-card-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }
+  .team-card-title { font-size: 13px; font-weight: 500; color: var(--sand); margin-bottom: 1px; }
+  .team-card-heb { font-family: 'Frank Ruhl Libre', serif; font-size: 12px; color: rgba(247,242,235,0.35); direction: rtl; }
+
+  /* CONTACT */
+  .contact { background: var(--sand); padding: 72px 24px; text-align: center; }
+  .contact h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 8vw, 44px); font-weight: 700; margin-bottom: 6px; }
+  .contact-heb { font-family: 'Frank Ruhl Libre', serif; font-size: clamp(20px, 5vw, 30px); font-weight: 700; color: var(--warm-gray); direction: rtl; margin-bottom: 32px; }
+  .contact-cards { display: flex; flex-direction: column; gap: 10px; max-width: 360px; margin: 0 auto; }
+  .contact-card { display: flex; align-items: center; gap: 14px; background: white; border: 1px solid var(--border); border-radius: 4px; padding: 15px 18px; text-decoration: none; color: var(--deep); transition: all 0.2s; text-align: left; }
+  .contact-card:hover { border-color: var(--terracotta); box-shadow: 0 4px 16px rgba(200,90,42,0.1); }
+  .contact-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 2px; }
+  .contact-value { font-size: 13px; color: var(--deep); margin-bottom: 1px; }
+  .contact-value-heb { font-family: 'Frank Ruhl Libre', serif; font-size: 12px; color: var(--warm-gray); direction: rtl; }
+
+  /* FOOTER */
+  footer { background: #111009; padding: 28px 24px; text-align: center; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 900; color: var(--sand); margin-bottom: 6px; }
+  .footer-logo span { color: var(--terracotta); }
+  .footer-ella { font-size: 11px; color: rgba(247,242,235,0.35); margin-bottom: 12px; letter-spacing: 0.06em; }
+  .footer-tags { font-size: 10px; color: rgba(247,242,235,0.22); letter-spacing: 0.03em; margin-bottom: 14px; }
+  .footer-privacy { font-size: 10px; color: rgba(247,242,235,0.3); line-height: 1.6; max-width: 360px; margin: 0 auto 8px; }
+  .footer-privacy.heb { font-family: 'Frank Ruhl Libre', serif; direction: rtl; font-size: 11px; }
+</style>
+<meta property="og:title" content="Go Travel Fun — Элла" data-id="th-modified" ><meta property="og:description" content="Туры из Израиля для русскоязычных: индивидуальные туры, организованные экскурсии и малые группы с Эллой. טיולים מאורגנים ואישיים מישראל." data-id="th-modified" ><meta property="og:image" content="https://tiiny.host/assets/logo-purple-bg.png" data-id="th-modified" ><meta property="og:image:width" content="1501" data-id="th-modified" ><meta property="og:image:height" content="1501" data-id="th-modified" ><meta property="og:image:type" content="image/png" data-id="th-modified" ><meta property="og:url" content="https://go-with-ella.tiiny.site/" data-id="th-modified" ><meta property="og:type" content="website" data-id="th-modified" ><script defer data-domain="go-with-ella.tiiny.site" src="https://analytics.tiiny.net/js/plausible.js"></script></head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">Go Travel<span>Fun</span></a>
+  <a href="https://did.li/go-with-ella" target="_blank" class="nav-cta">💬 Написать · כתוב לי</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-tag" style="position:relative">✦ Туры по всему миру из Израиля · טיולים לחו"ל</div>
+  <h1 style="position:relative">Go Travel<span>Fun</span></h1>
+  <div class="hero-sub" style="position:relative">Индивидуальные туры, организованные экскурсии и туры в малых группах — с Эллой</div>
+  <div class="hero-hebrew" style="position:relative">טיולים אישיים, סיורים מאורגנים וקבוצות קטנות עם אלה</div>
+  <div class="hero-divider" style="position:relative"></div>
+  <div class="cta-group" style="position:relative">
+    <a href="https://did.li/trip-ella" target="_blank" class="btn-primary">📝 Подобрать поездку<small>השארת בקשה לטיול</small></a>
+    <a href="https://did.li/go-with-ella" target="_blank" class="btn-secondary">💬 WhatsApp Элла<small></small></a>
+  </div>
+  <div class="hero-phone" style="position:relative"><a href="tel:+972544701072">📞 054-470-1072</a></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="section-label">Об Элле · אודות</div>
+  <h2>Путешествия<br>с душой</h2>
+  <p class="about-text">Несколько лет в туризме. Специализируюсь на индивидуальных турах и организованных экскурсиях для русскоязычных из Израиля. Туры в малых группах — для тех, кто хочет путешествовать уютно, без толпы.</p>
+  <p class="about-text-heb">שנים של ניסיון בתיירות. מתמחה בטיולים אישיים וסיורים מאורגנים לדוברי רוסית מישראל. קבוצות קטנות — לנסיעה נוחה ואינטימית.</p>
+</section>
+
+<!-- PESACH 2027 TOURS -->
+<section class="tours pesach" id="pesach-2027-tours">
+  <div class="pesach-inner">
+    <div class="tours-header">
+      <div class="section-label">GO TRAVEL FUN • פסח 2027 / ПЕСАХ 2027</div>
+      <h2>Подборка путешествий на Песах 2027</h2>
+      <p>Маршруты на русском и иврите, а также программы с соблюдением традиций. Помогаем подобрать оптимальный вариант под ваши пожелания и бюджет — онлайн, с сопровождением на всех этапах.</p>
+    </div>
+    <div class="pesach-filters" id="pesach-filters" role="group" aria-label="Категории">
+      <button type="button" data-filter="all" aria-pressed="true">Все туры (12)</button>
+      <button type="button" data-filter="europe" aria-pressed="false">Европа (6)</button>
+      <button type="button" data-filter="far" aria-pressed="false">Дальние страны и круиз (6)</button>
+    </div>
+    <div class="pesach-grid" id="pesach-grid">
+    <article class="pesach-card" data-cat="europe">
+      <div class="pesach-top"><div class="tour-tags"><span class="tour-tag group">На русском</span><span class="tour-tag">22/04/2027 – 28/04/2027</span></div>
+      <h3 class="pesach-name">Russian Swarzwald</h3></div>
+      <div class="pesach-bottom"><span class="pesach-price">5 300 ₪</span>
+      <a class="pesach-wa" href="https://wa.me/972544701072?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D1%83%D1%80%20Russian%20Swarzwald%20(22/04/2027%20%E2%80%93%2028/04/2027)" target="_blank" rel="noopener">WhatsApp</a></div>
+    </article>
+    <article class="pesach-card" data-cat="europe">
+      <div class="pesach-top"><div class="tour-tags"><span class="tour-tag">23/04/2027 – 29/04/2027</span></div>
+      <h3 dir="rtl" class="pesach-name heb">רומניה והרי הקרפטים</h3></div>
+      <div class="pesach-bottom"><span class="pesach-price">5 300 ₪</span>
+      <a class="pesach-wa" href="https://wa.me/972544701072?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D1%83%D1%80%20%D7%A8%D7%95%D7%9E%D7%A0%D7%99%D7%94%20%D7%95%D7%94%D7%A8%D7%99%20%D7%94%D7%A7%D7%A8%D7%A4%D7%98%D7%99%D7%9D%20(23/04/2027%20%E2%80%93%2029/04/2027)" target="_blank" rel="noopener">WhatsApp</a></div>
+    </article>
+    <article class="pesach-card" data-cat="europe">
+      <div class="pesach-top"><div class="tour-tags"><span class="tour-tag">20/04/2027 – 27/04/2027</span></div>
+      <h3 dir="rtl" class="pesach-name heb">ההר השחור - טיול כוכב מקיף במונטנגרו - TGD</h3></div>
+      <div class="pesach-bottom"><span class="pesach-price">5 550 ₪</span>
+      <a class="pesach-wa" href="https://wa.me/972544701072?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D1%83%D1%80%20%D7%94%D7%94%D7%A8%20%D7%94%D7%A9%D7%97%D7%95%D7%A8%20-%20%D7%98%D7%99%D7%95%D7%9C%20%D7%9B%D7%95%D7%9B%D7%91%20%D7%9E%D7%A7%D7%99%D7%A3%20%D7%91%D7%9E%D7%95%D7%A0%D7%98%D7%A0%D7%92%D7%A8%D7%95%20-%20TGD%20(20/04/2027%20%E2%80%93%2027/04/2027)" target="_blank" rel="noopener">WhatsApp</a></div>
+    </article>
+    <article class="pesach-card" data-cat="europe">
+      <div class="pesach-top"><div class="tour-tags"><span class="tour-tag">19/04/2027 – 26/04/2027</span></div>
+      <h3 dir="rtl" class="pesach-name heb">צפון איטליה , כולל שלושת האגמים</h3></div>
+      <div class="pesach-bottom"><span class="pesach-price">5 900 ₪</span>
+      <a class="pesach-wa" href="https://wa.me/972544701072?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D1%83%D1%80%20%D7%A6%D7%A4%D7%95%D7%9F%20%D7%90%D7%99%D7%98%D7%9C%D7%99%D7%94%20%2C%20%D7%9B%D7%95%D7%9C%D7%9C%20%D7%A9%D7%9C%D7%95%D7%A9%D7%AA%20%D7%94%D7%90%D7%92%D7%9E%D7%99%D7%9D%20(19/04/2027%20%E2%80%93%2026/04/2027)" target="_blank" rel="noopener">WhatsApp</a></div>
+    </article>
+    <article class="pesach-card" data-cat="europe">
+      <div class="pesach-top"><div class="tour-tags"><span class="tour-tag">23/04/2027 – 29/04/2027</span></div>
+      <h3 dir="rtl" class="pesach-name heb">היער השחור ודרום גרמניה</h3></div>
+      <div class="pesach-bottom"><span class="pesach-price">6 300 ₪</span>
+      <a class="pesach-wa" href="https://wa.me/972544701072?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D1%83%D1%80%20%D7%94%D7%99%D7%A2%D7%A8%20%D7%94%D7%A9%D7%97%D7%95%D7%A8%20%D7%95%D7%93%D7%A8%D7%95%D7%9D%20%D7%92%D7%A8%D7%9E%D7%A0%D7%99%D7%94%20(23/04/2027%20%E2%80%93%2029/04/2027)" target="_blank" rel="noopener">WhatsApp</a></div>
+    </article>
+    <article class="pesach-card" data-cat="europe">
+      <div class="pesach-top"><div class="tour-tags"><span class="tour-tag">23/04/2027 – 29/04/2027</span></div>
+      <h3 dir="rtl" class="pesach-name heb">שווייץ והיער השחור</h3></div>
+      <div class="pesach-bottom"><span class="pesach-price">6 600 ₪</span>
+      <a class="pesach-wa" href="https://wa.me/972544701072?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D1%83%D1%80%20%D7%A9%D7%95%D7%95%D7%99%D7%99%D7%A5%20%D7%95%D7%94%D7%99%D7%A2%D7%A8%20%D7%94%D7%A9%D7%97%D7%95%D7%A8%20(23/04/2027%20%E2%80%93%2029/04/2027)" target="_blank" rel="noopener">WhatsApp</a></div>
+    </article>
+    <article class="pesach-card" data-cat="far">
+      <div class="pesach-top"><div class="tour-tags"><span class="tour-tag">24/04/2027 – 02/05/2027</span></div>
+      <h3 dir="rtl" class="pesach-name heb">סרי לנקה גן עדן באוקיינוס ההודי</h3></div>
+      <div class="pesach-bottom"><span class="pesach-price">7 300 ₪</span>
+      <a class="pesach-wa" href="https://wa.me/972544701072?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D1%83%D1%80%20%D7%A1%D7%A8%D7%99%20%D7%9C%D7%A0%D7%A7%D7%94%20%D7%92%D7%9F%20%D7%A2%D7%93%D7%9F%20%D7%91%D7%90%D7%95%D7%A7%D7%99%D7%99%D7%A0%D7%95%D7%A1%20%D7%94%D7%94%D7%95%D7%93%D7%99%20(24/04/2027%20%E2%80%93%2002/05/2027)" target="_blank" rel="noopener">WhatsApp</a></div>
+    </article>
+    <article class="pesach-card" data-cat="far">
+      <div class="pesach-top"><div class="tour-tags"><span class="tour-tag">3/04/2027 – 20/04/2027</span></div>
+      <h3 dir="rtl" class="pesach-name heb">טיול מאורגן לוייטנאם בטיסות ישירות</h3></div>
+      <div class="pesach-bottom"><span class="pesach-price">9 850 ₪</span>
+      <a class="pesach-wa" href="https://wa.me/972544701072?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D1%83%D1%80%20%D7%98%D7%99%D7%95%D7%9C%20%D7%9E%D7%90%D7%95%D7%A8%D7%92%D7%9F%20%D7%9C%D7%95%D7%99%D7%99%D7%98%D7%A0%D7%90%D7%9D%20%D7%91%D7%98%D7%99%D7%A1%D7%95%D7%AA%20%D7%99%D7%A9%D7%99%D7%A8%D7%95%D7%AA%20(3/04/2027%20%E2%80%93%2020/04/2027)" target="_blank" rel="noopener">WhatsApp</a></div>
+    </article>
+    <article class="pesach-card" data-cat="far">
+      <div class="pesach-top"><div class="tour-tags"><span class="tour-tag">18/04/2027 – 26/04/2027, 25/04/2027 – 03/05/2027</span></div>
+      <h3 dir="rtl" class="pesach-name heb">טיול מאורגן לפיליפינים - בטיסות ישירות</h3></div>
+      <div class="pesach-bottom"><span class="pesach-price">10 850 ₪</span>
+      <a class="pesach-wa" href="https://wa.me/972544701072?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D1%83%D1%80%20%D7%98%D7%99%D7%95%D7%9C%20%D7%9E%D7%90%D7%95%D7%A8%D7%92%D7%9F%20%D7%9C%D7%A4%D7%99%D7%9C%D7%99%D7%A4%D7%99%D7%A0%D7%99%D7%9D%20-%20%D7%91%D7%98%D7%99%D7%A1%D7%95%D7%AA%20%D7%99%D7%A9%D7%99%D7%A8%D7%95%D7%AA%20(18/04/2027%20%E2%80%93%2026/04/2027%2C%2025/04/2027%20%E2%80%93%2003/05/2027)" target="_blank" rel="noopener">WhatsApp</a></div>
+    </article>
+    <article class="pesach-card" data-cat="far">
+      <div class="pesach-top"><div class="tour-tags"><span class="tour-tag">18/04/2027 – 26/04/2027, 25/04/2027 – 03/05/2027</span></div>
+      <h3 dir="rtl" class="pesach-name heb">מאורגן לפיליפינים בטיסות ישירות מלונות 5*</h3></div>
+      <div class="pesach-bottom"><span class="pesach-price">12 300 ₪</span>
+      <a class="pesach-wa" href="https://wa.me/972544701072?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D1%83%D1%80%20%D7%9E%D7%90%D7%95%D7%A8%D7%92%D7%9F%20%D7%9C%D7%A4%D7%99%D7%9C%D7%99%D7%A4%D7%99%D7%A0%D7%99%D7%9D%20%D7%91%D7%98%D7%99%D7%A1%D7%95%D7%AA%20%D7%99%D7%A9%D7%99%D7%A8%D7%95%D7%AA%20%D7%9E%D7%9C%D7%95%D7%A0%D7%95%D7%AA%205%2A%20(18/04/2027%20%E2%80%93%2026/04/2027%2C%2025/04/2027%20%E2%80%93%2003/05/2027)" target="_blank" rel="noopener">WhatsApp</a></div>
+    </article>
+    <article class="pesach-card" data-cat="far">
+      <div class="pesach-top"><div class="tour-tags"><span class="tour-tag">21/04/2027 – 01/05/2027</span></div>
+      <h3 dir="rtl" class="pesach-name heb">טיול קרוז מאורגן MSC WORLD ASIA</h3></div>
+      <div class="pesach-bottom"><span class="pesach-price">13 980 ₪</span>
+      <a class="pesach-wa" href="https://wa.me/972544701072?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D1%83%D1%80%20%D7%98%D7%99%D7%95%D7%9C%20%D7%A7%D7%A8%D7%95%D7%96%20%D7%9E%D7%90%D7%95%D7%A8%D7%92%D7%9F%20MSC%20WORLD%20ASIA%20(21/04/2027%20%E2%80%93%2001/05/2027)" target="_blank" rel="noopener">WhatsApp</a></div>
+    </article>
+    <article class="pesach-card" data-cat="far">
+      <div class="pesach-top"><div class="tour-tags"><span class="tour-tag">15/04/2027 – 29/04/2027</span></div>
+      <h3 dir="rtl" class="pesach-name heb">טיול מאורגן לתאילנד בטיסות ישירות</h3></div>
+      <div class="pesach-bottom"><span class="pesach-price">14 300 ₪</span>
+      <a class="pesach-wa" href="https://wa.me/972544701072?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D1%83%D1%80%20%D7%98%D7%99%D7%95%D7%9C%20%D7%9E%D7%90%D7%95%D7%A8%D7%92%D7%9F%20%D7%9C%D7%AA%D7%90%D7%99%D7%9C%D7%A0%D7%93%20%D7%91%D7%98%D7%99%D7%A1%D7%95%D7%AA%20%D7%99%D7%A9%D7%99%D7%A8%D7%95%D7%AA%20(15/04/2027%20%E2%80%93%2029/04/2027)" target="_blank" rel="noopener">WhatsApp</a></div>
+    </article>
+    </div>
+    <div class="pesach-note">
+      <p>Есть также другие направления на иврите и русском языке и туры с соблюдением традиций. Подробности и подбор — <strong>Go Travel Fun</strong>.</p>
+      <a href="https://wa.me/972544701072" target="_blank" rel="noopener">WA / Тел.: 054-4701072</a>
+    </div>
+  </div>
+</section>
+
+<!-- INDIVIDUAL -->
+<section class="tours" style="padding-top:0">
+  <div class="tours-header">
+    <div class="section-label">Личные поездки · טיולים אישיים</div>
+    <h2>Индивидуальные поездки по запросу</h2>
+    <p>Напишите страну и даты. Я подберу маршрут, отели и всё остальное под вас.</p>
+    <p class="sub-heb">כתבו מדינה ותאריכים. אבנה מסלול, אבחר מלונות ואארגן הכל עבורכם.</p>
+  </div>
+  <div class="ind-list">
+    <div class="ind-item">🇬🇷 Греция<span class="heb-line">יוון</span></div>
+    <div class="ind-item">🇦🇿 Азербайджан<span class="heb-line">אזרבייג'ן</span></div>
+    <div class="ind-item">🇹🇭 Таиланд<span class="heb-line">תאילנד</span></div>
+    <div class="ind-item">🇪🇺 Европа<span class="heb-line">אירופה</span></div>
+    <div class="ind-item">🇯🇵 Япония<span class="heb-line">יפן</span></div>
+    <div class="ind-item">✨ И многое другое<span class="heb-line">ועוד הרבה</span></div>
+  </div>
+  <div style="margin-top:20px"><a href="https://did.li/trip-ella" target="_blank" class="btn-primary">📝 Подобрать поездку<small>השארת בקשה לטיול</small></a></div>
+</section>
+
+<!-- FOR ALL -->
+<section class="tours" style="padding-top:0">
+  <div class="forall">
+    <h3>Для всех: от пар до семей</h3>
+    <div class="forall-heb">לכולם: מזוגות ועד משפחות</div>
+    <p>Туры для пар, семей и друзей. Вы выбираете формат, а я помогаю с маршрутом, отелями и логистикой.</p>
+    <p class="heb">טיולים לזוגות, משפחות וחברים. אתם בוחרים את הפורמט, ואני עוזרת עם המסלול, המלונות והלוגיסטיקה.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-inner">
+    <h2>Вопросы и ответы</h2>
+    <p class="sub-heb">שאלות ותשובות</p>
+    <div class="faq-item">
+      <div class="faq-q">Как забронировать тур?</div>
+      <div class="faq-q-heb">איך להזמין טיול?</div>
+      <div class="faq-a">Напишите мне в WhatsApp или оставьте заявку. Я свяжусь и помогу выбрать даты и формат.</div>
+      <div class="faq-a-heb">כתבו לי בוואטסאפ או השאירו בקשה. אחזור אליכם ונבחר יחד תאריכים ופורמט.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Туры на русском или на иврите?</div>
+      <div class="faq-q-heb">הטיולים ברוסית או בעברית?</div>
+      <div class="faq-a">В основном группы на русском, есть и на иврите. Язык указан в описании каждого тура.</div>
+      <div class="faq-a-heb">בעיקר קבוצות ברוסית, יש גם בעברית. השפה מצוינת בתיאור של כל טיול.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Что входит в стоимость?</div>
+      <div class="faq-q-heb">מה כלול במחיר?</div>
+      <div class="faq-a">Список включённого указан в описании каждого тура. Если чего-то нет в списке, напишите, уточню.</div>
+      <div class="faq-a-heb">הרשימה של מה שכלול מופיעה בתיאור של כל טיול. אם משהו חסר, כתבו לי ואבדוק.</div>
+    </div>
+    <p class="response-time">Если пишете в WhatsApp, отвечаю в течение 1 часа.</p>
+    <p class="response-time-heb">אם כותבים בוואטסאפ, אני עונה תוך שעה.</p>
+  </div>
+</section>
+
+<!-- SOLO -->
+<section class="solo">
+  <h2>Тур только для тебя</h2>
+  <div class="solo-heb-title">טיול אישי מותאם עבורך</div>
+  <p>Напишите страну и даты. Составлю маршрут, подберу отели и организую всё под ваши пожелания.</p>
+  <p class="heb">כתבו מדינה ותאריכים — אבנה מסלול, אבחר מלונות ואארגן הכל לפי הרצון שלכם.</p>
+  <a href="https://did.li/trip-ella" target="_blank" class="btn-primary" style="display:inline-block;padding:14px 28px">📝 Подобрать поездку<small>השארת בקשה לטיול</small></a>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+  <div class="section-label">Карьера · קריירה</div>
+  <h2>Набираю команду</h2>
+  <div class="team-heb">מגייסת צוות</div>
+  <p class="team-desc">Одна уже не справляюсь — ищу людей, которые любят путешествия и хотят работать в туризме.</p>
+  <p class="team-desc-heb">מחפשת אנשים שאוהבים לטייל ורוצים לעבוד בתחום התיירות.</p>
+  <div class="team-cards">
+    <a href="https://did.li/trip-ella" target="_blank" class="team-card">
+      <div><div class="team-card-label">Заявки · בקשות</div><div class="team-card-title">Подбор поездки под вас</div><div class="team-card-heb">השארת בקשה לחופשה</div></div>
+    </a>
+    <a href="https://did.li/go-with-ella" target="_blank" class="team-card">
+      <div><div class="team-card-label">Написать · כתוב לי</div><div class="team-card-title">Обсудить сотрудничество</div><div class="team-card-heb">לדון בשיתוף פעולה</div></div>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+  <div class="section-label">Контакты · צור קשר</div>
+  <h2>Поехали!</h2>
+  <div class="contact-heb">!בואו נסע</div>
+  <div class="contact-cards">
+    <a href="https://did.li/go-with-ella" target="_blank" class="contact-card">
+      <div><div class="contact-label">WhatsApp</div><div class="contact-value">Написать Элле напрямую</div><div class="contact-value-heb">לכתוב לי ישירות בוואטסאפ</div></div>
+    </a>
+    <a href="tel:+972544701072" class="contact-card">
+      <div><div class="contact-label">Телефон · טלפון</div><div class="contact-value">054-470-1072</div><div class="contact-value-heb">Элла · אלה</div></div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Go Travel<span>Fun</span></div>
+  <div class="footer-ella">Ella | Туры по миру из Израиля · טיולים לחו"ל מישראל</div>
+  <div class="footer-tags">#GoWithElla #GoTravelFun #туризмизизраиля</div>
+  <p class="footer-privacy">Персональные данные из заявок и переписки используются только для связи по вашему запросу и подбора поездки. Не передаются третьим лицам, кроме поставщиков туристических услуг. Удалить данные можно, написав в WhatsApp.</p>
+  <p class="footer-privacy heb">הנתונים האישיים מבקשות ומהתכתבות משמשים רק לקשר איתכם ולבחירת הטיול. לא מועברים לצד שלישי, למעט ספקי שירותי התיירות. ניתן לבקש מחיקה בוואטסאפ.</p>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  (function () {
+    var btns = document.querySelectorAll('#pesach-filters button');
+    var cards = document.querySelectorAll('#pesach-grid .pesach-card');
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = btn.getAttribute('data-filter');
+        btns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        cards.forEach(function (c) { c.hidden = !(f === 'all' || c.getAttribute('data-cat') === f); });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
